@@ -20,7 +20,7 @@ from playwright.sync_api import TimeoutError as PlaywrightTimeout
 from playwright.sync_api import sync_playwright
 
 # ---------------- IMPOSTAZIONI ----------------
-ARCHIVIO = Path(os.environ.get("IPPICA_ARCHIVIO", r"D:\Desktop\Archivio Ippica"))
+ARCHIVIO = Path(os.environ.get("IPPICA_ARCHIVIO", Path.home() / "Documents" / "test-download-ippica"))
 SITO = os.environ.get("IPPICA_SITO", "https://database.grandeippicaitaliana.it")
 SOTTOCARTELLE = False   # True = una cartella per ippodromo dentro quella del giorno
 PAUSA = 1.5             # secondi tra una pagina e l'altra, per non stressare il sito
