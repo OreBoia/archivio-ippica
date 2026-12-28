@@ -24,6 +24,7 @@ ARCHIVIO = Path(os.environ.get("IPPICA_ARCHIVIO", r"D:\Desktop\Archivio Ippica")
 SITO = os.environ.get("IPPICA_SITO", "https://database.grandeippicaitaliana.it")
 SOTTOCARTELLE = False   # True = una cartella per ippodromo dentro quella del giorno
 PAUSA = 1.5             # secondi tra una pagina e l'altra, per non stressare il sito
+TEMA_SCURO = True       # pagine scure, sia a schermo sia negli screenshot
 # ----------------------------------------------
 
 MESI = ["Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno", "Luglio",
@@ -120,6 +121,9 @@ def main():
             headless=os.environ.get("IPPICA_NASCOSTO") == "1")
         page = browser.new_page(viewport={"width": 1400, "height": 900})
         page.on("response", annota_json)
+        if TEMA_SCURO:  # il sito non ha un tema scuro: lo forzo da Chromium
+            page.context.new_cdp_session(page).send(
+                "Emulation.setAutoDarkModeOverride", {"enabled": True})
 
         data = scegli_giorno(page, args.data)
         cartella = cartella_giorno(data)
